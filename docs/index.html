@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matiao Safety Insights | Survey Results</title>
+<meta name="description" content="Survey results on recurring crime perceptions and business safety in Purok Matahimik-1, Barangay Matiao, Mati City.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    :root { --navy:#1e1b4b; --indigo:#4f46e5; --violet:#7c3aed; --gold:#fbbf24; --bg:#f4f6fb; --ink:#1e1b3a; --muted:#6b6f8a; --line:#e3e6f0; }
+    body { background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+    header { background: linear-gradient(135deg, var(--navy), var(--indigo) 60%, var(--violet)); color: #fff; padding: 2.5rem 0 3.5rem; }
+    header h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; }
+    header p { opacity: .88; max-width: 720px; }
+    header a { color: var(--gold); }
+    .eyebrow { background: var(--gold); color: var(--navy); font-weight: 700; border-radius: 999px; padding: .3rem .8rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+    .wrap { margin-top: -2.2rem; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(30,27,58,.06); padding: 1.4rem; margin-bottom: 1.5rem; }
+    .stat { font-size: 2.2rem; font-weight: 800; color: var(--navy); line-height: 1; }
+    .table thead th { background: #f1f0fb; color: #3b3670; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+    .note { background: #fef3c7; border-left: 4px solid var(--gold); border-radius: 8px; padding: .9rem 1.1rem; font-size: .92rem; }
+    footer { color: var(--muted); font-size: .85rem; padding: 2rem 0; }
+    a { color: var(--indigo); }
+</style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <span class="eyebrow">Community Safety Survey</span>
+        <h1 class="mt-3">Matiao Safety Insights</h1>
+        <p>Residents' perceptions of recurring crime patterns and business safety in Purok Matahimik-1, Barangay Matiao, Mati City, Davao Oriental.</p>
+        <nav class="mt-3"><a class="me-3" href="#results">Results</a><a href="map.html">Study area map</a></nav>
+    </div>
+</header>
+
+<main class="container wrap">
+    <div class="row g-3">
+        <div class="col-md-4"><div class="card h-100"><div class="text-muted small">Complete questionnaires</div><div class="stat" id="n">–</div></div></div>
+        <div class="col-md-4"><div class="card h-100"><div class="text-muted small">Statements</div><div class="stat">25</div></div></div>
+        <div class="col-md-4"><div class="card h-100"><div class="text-muted small">Last updated</div><div class="stat fs-4 mt-2" id="updated">–</div></div></div>
+    </div>
+
+    <div class="note my-4"><strong>About these results.</strong> They describe residents' perceptions and reported experiences. They are not official crime statistics. Each part is reported separately and should not be combined into one crime score.</div>
+
+    <section id="results">
+        <div class="card">
+            <h2 class="h5 mb-3">Section results</h2>
+            <canvas id="sectionChart" height="110"></canvas>
+            <div class="table-responsive mt-3">
+                <table class="table align-middle">
+                    <thead><tr><th>Part</th><th>Section</th><th>Mean</th><th>Interpretation</th></tr></thead>
+                    <tbody id="sections"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="h5 mb-3">Statement ranking (highest agreement first)</h2>
+            <canvas id="rankChart" height="420"></canvas>
+        </div>
+
+        <div class="card">
+            <h2 class="h5 mb-3">Statement details</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle">
+                    <thead><tr><th>No.</th><th style="min-width:300px">Statement</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>N</th><th>Mean</th><th>SD</th><th>Interpretation</th></tr></thead>
+                    <tbody id="statements"></tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2">Cells show the number of respondents who chose each rating, with the percentage. 5 = Strongly Agree, 1 = Strongly Disagree. SD is the sample standard deviation.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="container text-center">Research project · Barangay Matiao, Mati City · <a href="map.html">Study area map</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+fetch('data/statistics.json')
+    .then(r => r.json())
+    .then(d => {
+        document.getElementById('n').textContent = d.respondents;
+        document.getElementById('updated').textContent = d.generated;
+
+        document.getElementById('sections').innerHTML = d.sections.map(s =>
+            `<tr><td>${esc(s.code)}</td><td>${esc(s.title)}</td><td>${s.mean.toFixed(2)}</td><td>${esc(s.label)}</td></tr>`
+        ).join('');
+
+        document.getElementById('statements').innerHTML = d.statements.map(r =>
+            `<tr><td>${esc(r.code)}</td><td>${esc(r.text)}</td>` +
+            [5, 4, 3, 2, 1].map(k => `<td>${r.counts[k]} (${r.pct[k]}%)</td>`).join('') +
+            `<td>${r.N}</td><td>${r.mean.toFixed(2)}</td><td>${r.sd.toFixed(2)}</td><td>${esc(r.label)}</td></tr>`
+        ).join('');
+
+        new Chart(document.getElementById('sectionChart'), {
+            type: 'bar',
+            data: {
+                labels: d.sections.map(s => 'Part ' + s.code),
+                datasets: [{ label: 'Mean', data: d.sections.map(s => s.mean), backgroundColor: '#4f46e5', borderRadius: 6 }]
+            },
+            options: { plugins: { legend: { display: false } }, scales: { y: { min: 1, max: 5 } } }
+        });
+
+        const byCode = Object.fromEntries(d.statements.map(r => [r.code, r]));
+        new Chart(document.getElementById('rankChart'), {
+            type: 'bar',
+            data: {
+                labels: d.ranking,
+                datasets: [{ label: 'Mean', data: d.ranking.map(c => byCode[c].mean), backgroundColor: '#7c3aed', borderRadius: 4 }]
+            },
+            options: {
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { title: items => byCode[d.ranking[items[0].dataIndex]].text } }
+                },
+                scales: { x: { min: 1, max: 5 } }
+            }
+        });
+    });
+</script>
+</body>
+</html>

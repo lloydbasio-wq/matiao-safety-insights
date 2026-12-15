@@ -1,0 +1,615 @@
+{
+    "generated": "15 Dec 2026",
+    "respondents": 20,
+    "sections": [
+        {
+            "code": "I",
+            "title": "Awareness of Crime Incidents",
+            "mean": 4.1,
+            "label": "Agree"
+        },
+        {
+            "code": "II",
+            "title": "Personal Experiences and Observations of Crime",
+            "mean": 3.46,
+            "label": "Agree"
+        },
+        {
+            "code": "III",
+            "title": "Perceptions of Recurring Crime Patterns",
+            "mean": 3.43,
+            "label": "Agree"
+        },
+        {
+            "code": "IV",
+            "title": "Community Safety and Security Concerns",
+            "mean": 3.57,
+            "label": "Agree"
+        },
+        {
+            "code": "V",
+            "title": "Perceived Effects of Crime on Business Safety",
+            "mean": 3.62,
+            "label": "Agree"
+        }
+    ],
+    "ranking": [
+        "I.3",
+        "I.1",
+        "I.2",
+        "I.4",
+        "V.4",
+        "IV.1",
+        "II.4",
+        "V.5",
+        "I.5",
+        "IV.4",
+        "V.1",
+        "II.1",
+        "III.1",
+        "III.4",
+        "III.5",
+        "IV.2",
+        "IV.3",
+        "II.2",
+        "II.5",
+        "V.2",
+        "III.3",
+        "III.2",
+        "IV.5",
+        "V.3",
+        "II.3"
+    ],
+    "statements": [
+        {
+            "code": "I.1",
+            "text": "I am aware of crime incidents that have been reported or discussed in Purok Matahimik-1.",
+            "counts": {
+                "1": 0,
+                "2": 1,
+                "3": 1,
+                "4": 11,
+                "5": 7
+            },
+            "pct": {
+                "1": 0,
+                "2": 5,
+                "3": 5,
+                "4": 55,
+                "5": 35
+            },
+            "N": 20,
+            "mean": 4.2,
+            "sd": 0.77,
+            "label": "Agree"
+        },
+        {
+            "code": "I.2",
+            "text": "I regularly receive information about crime-related incidents or safety concerns in our community.",
+            "counts": {
+                "1": 0,
+                "2": 0,
+                "3": 5,
+                "4": 8,
+                "5": 7
+            },
+            "pct": {
+                "1": 0,
+                "2": 0,
+                "3": 25,
+                "4": 40,
+                "5": 35
+            },
+            "N": 20,
+            "mean": 4.1,
+            "sd": 0.79,
+            "label": "Agree"
+        },
+        {
+            "code": "I.3",
+            "text": "I know which barangay or police authorities to contact when reporting a crime incident.",
+            "counts": {
+                "1": 0,
+                "2": 0,
+                "3": 5,
+                "4": 5,
+                "5": 10
+            },
+            "pct": {
+                "1": 0,
+                "2": 0,
+                "3": 25,
+                "4": 25,
+                "5": 50
+            },
+            "N": 20,
+            "mean": 4.25,
+            "sd": 0.85,
+            "label": "Strongly Agree"
+        },
+        {
+            "code": "I.4",
+            "text": "I am aware of the community's efforts to prevent crime and maintain public safety.",
+            "counts": {
+                "1": 0,
+                "2": 0,
+                "3": 6,
+                "4": 6,
+                "5": 8
+            },
+            "pct": {
+                "1": 0,
+                "2": 0,
+                "3": 30,
+                "4": 30,
+                "5": 40
+            },
+            "N": 20,
+            "mean": 4.1,
+            "sd": 0.85,
+            "label": "Agree"
+        },
+        {
+            "code": "I.5",
+            "text": "I believe that residents are adequately informed about crime-related concerns occurring in our purok.",
+            "counts": {
+                "1": 0,
+                "2": 0,
+                "3": 7,
+                "4": 9,
+                "5": 4
+            },
+            "pct": {
+                "1": 0,
+                "2": 0,
+                "3": 35,
+                "4": 45,
+                "5": 20
+            },
+            "N": 20,
+            "mean": 3.85,
+            "sd": 0.75,
+            "label": "Agree"
+        },
+        {
+            "code": "II.1",
+            "text": "I have personally witnessed an incident in Purok Matahimik-1 that I believed to be a crime.",
+            "counts": {
+                "1": 0,
+                "2": 4,
+                "3": 2,
+                "4": 11,
+                "5": 3
+            },
+            "pct": {
+                "1": 0,
+                "2": 20,
+                "3": 10,
+                "4": 55,
+                "5": 15
+            },
+            "N": 20,
+            "mean": 3.65,
+            "sd": 0.99,
+            "label": "Agree"
+        },
+        {
+            "code": "II.2",
+            "text": "I or a member of my household has been personally affected by a crime incident in our community.",
+            "counts": {
+                "1": 1,
+                "2": 2,
+                "3": 7,
+                "4": 8,
+                "5": 2
+            },
+            "pct": {
+                "1": 5,
+                "2": 10,
+                "3": 35,
+                "4": 40,
+                "5": 10
+            },
+            "N": 20,
+            "mean": 3.4,
+            "sd": 0.99,
+            "label": "Neither Agree nor Disagree"
+        },
+        {
+            "code": "II.3",
+            "text": "I have received information directly from someone who experienced a crime incident in our purok.",
+            "counts": {
+                "1": 1,
+                "2": 5,
+                "3": 8,
+                "4": 5,
+                "5": 1
+            },
+            "pct": {
+                "1": 5,
+                "2": 25,
+                "3": 40,
+                "4": 25,
+                "5": 5
+            },
+            "N": 20,
+            "mean": 3,
+            "sd": 0.97,
+            "label": "Neither Agree nor Disagree"
+        },
+        {
+            "code": "II.4",
+            "text": "I have observed activities in our community that caused me concern about the safety of residents.",
+            "counts": {
+                "1": 0,
+                "2": 0,
+                "3": 7,
+                "4": 8,
+                "5": 5
+            },
+            "pct": {
+                "1": 0,
+                "2": 0,
+                "3": 35,
+                "4": 40,
+                "5": 25
+            },
+            "N": 20,
+            "mean": 3.9,
+            "sd": 0.79,
+            "label": "Agree"
+        },
+        {
+            "code": "II.5",
+            "text": "I have noticed that crime-related incidents affect the daily activities or routines of residents.",
+            "counts": {
+                "1": 3,
+                "2": 0,
+                "3": 7,
+                "4": 7,
+                "5": 3
+            },
+            "pct": {
+                "1": 15,
+                "2": 0,
+                "3": 35,
+                "4": 35,
+                "5": 15
+            },
+            "N": 20,
+            "mean": 3.35,
+            "sd": 1.23,
+            "label": "Neither Agree nor Disagree"
+        },
+        {
+            "code": "III.1",
+            "text": "Similar types of crime incidents have occurred more than once in Purok Matahimik-1.",
+            "counts": {
+                "1": 0,
+                "2": 1,
+                "3": 7,
+                "4": 11,
+                "5": 1
+            },
+            "pct": {
+                "1": 0,
+                "2": 5,
+                "3": 35,
+                "4": 55,
+                "5": 5
+            },
+            "N": 20,
+            "mean": 3.6,
+            "sd": 0.68,
+            "label": "Agree"
+        },
+        {
+            "code": "III.2",
+            "text": "I believe that crime incidents tend to occur more frequently in certain areas of our community.",
+            "counts": {
+                "1": 1,
+                "2": 2,
+                "3": 9,
+                "4": 8,
+                "5": 0
+            },
+            "pct": {
+                "1": 5,
+                "2": 10,
+                "3": 45,
+                "4": 40,
+                "5": 0
+            },
+            "N": 20,
+            "mean": 3.2,
+            "sd": 0.83,
+            "label": "Neither Agree nor Disagree"
+        },
+        {
+            "code": "III.3",
+            "text": "I believe that crime incidents tend to occur more frequently during certain periods of the day.",
+            "counts": {
+                "1": 2,
+                "2": 3,
+                "3": 4,
+                "4": 10,
+                "5": 1
+            },
+            "pct": {
+                "1": 10,
+                "2": 15,
+                "3": 20,
+                "4": 50,
+                "5": 5
+            },
+            "N": 20,
+            "mean": 3.25,
+            "sd": 1.12,
+            "label": "Neither Agree nor Disagree"
+        },
+        {
+            "code": "III.4",
+            "text": "I believe that environmental conditions, such as poor street lighting and limited visibility, may contribute to safety concerns in our community.",
+            "counts": {
+                "1": 0,
+                "2": 3,
+                "3": 7,
+                "4": 5,
+                "5": 5
+            },
+            "pct": {
+                "1": 0,
+                "2": 15,
+                "3": 35,
+                "4": 25,
+                "5": 25
+            },
+            "N": 20,
+            "mean": 3.6,
+            "sd": 1.05,
+            "label": "Agree"
+        },
+        {
+            "code": "III.5",
+            "text": "I have noticed changes in the frequency of crime incidents in our purok over time.",
+            "counts": {
+                "1": 0,
+                "2": 4,
+                "3": 6,
+                "4": 6,
+                "5": 4
+            },
+            "pct": {
+                "1": 0,
+                "2": 20,
+                "3": 30,
+                "4": 30,
+                "5": 20
+            },
+            "N": 20,
+            "mean": 3.5,
+            "sd": 1.05,
+            "label": "Agree"
+        },
+        {
+            "code": "IV.1",
+            "text": "I have concerns about my personal safety when moving around Purok Matahimik-1.",
+            "counts": {
+                "1": 1,
+                "2": 1,
+                "3": 4,
+                "4": 6,
+                "5": 8
+            },
+            "pct": {
+                "1": 5,
+                "2": 5,
+                "3": 20,
+                "4": 30,
+                "5": 40
+            },
+            "N": 20,
+            "mean": 3.95,
+            "sd": 1.15,
+            "label": "Agree"
+        },
+        {
+            "code": "IV.2",
+            "text": "I feel less secure when passing through certain public or shared areas of our community.",
+            "counts": {
+                "1": 1,
+                "2": 2,
+                "3": 8,
+                "4": 5,
+                "5": 4
+            },
+            "pct": {
+                "1": 5,
+                "2": 10,
+                "3": 40,
+                "4": 25,
+                "5": 20
+            },
+            "N": 20,
+            "mean": 3.45,
+            "sd": 1.1,
+            "label": "Agree"
+        },
+        {
+            "code": "IV.3",
+            "text": "Insufficient street lighting increases my concern about safety in our purok.",
+            "counts": {
+                "1": 2,
+                "2": 1,
+                "3": 7,
+                "4": 6,
+                "5": 4
+            },
+            "pct": {
+                "1": 10,
+                "2": 5,
+                "3": 35,
+                "4": 30,
+                "5": 20
+            },
+            "N": 20,
+            "mean": 3.45,
+            "sd": 1.19,
+            "label": "Agree"
+        },
+        {
+            "code": "IV.4",
+            "text": "I believe residents can easily report crime incidents and safety concerns to barangay authorities.",
+            "counts": {
+                "1": 0,
+                "2": 0,
+                "3": 8,
+                "4": 7,
+                "5": 5
+            },
+            "pct": {
+                "1": 0,
+                "2": 0,
+                "3": 40,
+                "4": 35,
+                "5": 25
+            },
+            "N": 20,
+            "mean": 3.85,
+            "sd": 0.81,
+            "label": "Agree"
+        },
+        {
+            "code": "IV.5",
+            "text": "I believe the existing community safety measures are sufficient to address the safety concerns of residents.",
+            "counts": {
+                "1": 1,
+                "2": 4,
+                "3": 8,
+                "4": 5,
+                "5": 2
+            },
+            "pct": {
+                "1": 5,
+                "2": 20,
+                "3": 40,
+                "4": 25,
+                "5": 10
+            },
+            "N": 20,
+            "mean": 3.15,
+            "sd": 1.04,
+            "label": "Neither Agree nor Disagree"
+        },
+        {
+            "code": "V.1",
+            "text": "Crime incidents in our community may discourage customers from visiting local businesses.",
+            "counts": {
+                "1": 1,
+                "2": 2,
+                "3": 5,
+                "4": 4,
+                "5": 8
+            },
+            "pct": {
+                "1": 5,
+                "2": 10,
+                "3": 25,
+                "4": 20,
+                "5": 40
+            },
+            "N": 20,
+            "mean": 3.8,
+            "sd": 1.24,
+            "label": "Agree"
+        },
+        {
+            "code": "V.2",
+            "text": "Crime-related safety concerns may negatively affect the reputation of businesses in or near our purok.",
+            "counts": {
+                "1": 0,
+                "2": 6,
+                "3": 4,
+                "4": 8,
+                "5": 2
+            },
+            "pct": {
+                "1": 0,
+                "2": 30,
+                "3": 20,
+                "4": 40,
+                "5": 10
+            },
+            "N": 20,
+            "mean": 3.3,
+            "sd": 1.03,
+            "label": "Neither Agree nor Disagree"
+        },
+        {
+            "code": "V.3",
+            "text": "Visible security measures may increase customers' confidence when visiting local businesses.",
+            "counts": {
+                "1": 0,
+                "2": 5,
+                "3": 9,
+                "4": 5,
+                "5": 1
+            },
+            "pct": {
+                "1": 0,
+                "2": 25,
+                "3": 45,
+                "4": 25,
+                "5": 5
+            },
+            "N": 20,
+            "mean": 3.1,
+            "sd": 0.85,
+            "label": "Neither Agree nor Disagree"
+        },
+        {
+            "code": "V.4",
+            "text": "I believe local business owners should coordinate with barangay authorities to address community safety concerns.",
+            "counts": {
+                "1": 0,
+                "2": 1,
+                "3": 5,
+                "4": 7,
+                "5": 7
+            },
+            "pct": {
+                "1": 0,
+                "2": 5,
+                "3": 25,
+                "4": 35,
+                "5": 35
+            },
+            "N": 20,
+            "mean": 4,
+            "sd": 0.92,
+            "label": "Agree"
+        },
+        {
+            "code": "V.5",
+            "text": "Repeated crime incidents may discourage individuals from establishing or expanding businesses in our community.",
+            "counts": {
+                "1": 0,
+                "2": 2,
+                "3": 4,
+                "4": 8,
+                "5": 6
+            },
+            "pct": {
+                "1": 0,
+                "2": 10,
+                "3": 20,
+                "4": 40,
+                "5": 30
+            },
+            "N": 20,
+            "mean": 3.9,
+            "sd": 0.97,
+            "label": "Agree"
+        }
+    ]
+}
