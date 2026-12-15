@@ -1,0 +1,18 @@
+# Dependencies (restored with: composer install)
+vendor/
+composer.phar
+
+# Database credentials and setup files
+config/database.php
+database/create-admin.php
+test-*.php
+
+# Database exports may contain data. The schema file is allowed.
+*.sql
+!database/schema.sql
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
