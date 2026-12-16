@@ -12,7 +12,7 @@ $completeRespondents = (int) db()->query(
         FROM survey_answers
         GROUP BY respondent_id
         HAVING COUNT(*) = ' . total_questions() . '
-     ) AS complete_sets'
+    ) AS complete_sets'
 )->fetchColumn();
 
 require __DIR__ . '/../includes/admin_header.php';

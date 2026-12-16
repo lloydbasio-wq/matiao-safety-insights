@@ -7,10 +7,10 @@ $pageTitle = 'Respondents';
 
 $rows = db()->query(
     'SELECT r.respondent_id, r.respondent_code, r.entry_date, COUNT(a.answer_id) AS answered
-     FROM respondents r
-     LEFT JOIN survey_answers a ON a.respondent_id = r.respondent_id
-     GROUP BY r.respondent_id, r.respondent_code, r.entry_date
-     ORDER BY r.respondent_code'
+    FROM respondents r
+    LEFT JOIN survey_answers a ON a.respondent_id = r.respondent_id
+    GROUP BY r.respondent_id, r.respondent_code, r.entry_date
+    ORDER BY r.respondent_code'
 )->fetchAll();
 
 $total = count($rows);
@@ -61,7 +61,7 @@ require __DIR__ . '/../../includes/admin_header.php';
             </td>
             <td>
                 <a class="btn btn-sm btn-outline-primary"
-                   href="<?= BASE_URL ?>/admin/questionnaire/encode.php?respondent_id=<?= (int) $row['respondent_id'] ?>">
+                href="<?= BASE_URL ?>/admin/questionnaire/encode.php?respondent_id=<?= (int) $row['respondent_id'] ?>">
                     <?= (int) $row['answered'] > 0 ? 'Edit answers' : 'Encode answers' ?>
                 </a>
             </td>

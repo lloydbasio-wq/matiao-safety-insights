@@ -23,14 +23,14 @@ if ($count >= TARGET_RESPONDENTS) {
 
 // Next code = highest existing number + 1, so codes never repeat
 $next = (int) db()->query(
-    'SELECT COALESCE(MAX(CAST(SUBSTRING(respondent_code, 2) AS UNSIGNED)), 0) + 1 FROM respondents'
+    'SELECT COALESCE(MAX(CAST(SUBSTRI           NG(respondent_code, 2) AS UNSIGNED)), 0) + 1 FROM respondents'
 )->fetchColumn();
 
 $code = 'R' . str_pad((string) $next, 3, '0', STR_PAD_LEFT);
 
 $stmt = db()->prepare(
     'INSERT INTO respondents (respondent_code, age_eligible, consent_confirmed, entry_date)
-     VALUES (?, 1, 1, CURDATE())'
+    VALUES (?, 1, 1, CURDATE())'
 );
 $stmt->execute([$code]);
 
