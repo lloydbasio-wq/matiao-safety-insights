@@ -14,6 +14,9 @@ $menu = [
     ['/admin/analysis/charts.php',        'bi-pie-chart',          'Charts'],
     ['/admin/map/boundary.php',           'bi-geo-alt',            'Boundary'],
     ['/admin/reports/index.php',          'bi-file-earmark-text',  'Reports'],
+    ['/admin/analysis/heatmap.php', 'bi-geo-fill', 'Heatmap'],
+    ['/admin/residents/index.php', 'bi-person-lines-fill', 'Residents'],
+    ['/admin/map/purok-centres.php', 'bi-pin-map', 'Purok centres'],
 ];
 
 $currentScript = $_SERVER['SCRIPT_NAME'] ?? '';

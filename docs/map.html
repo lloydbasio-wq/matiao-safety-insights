@@ -3,22 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study Area Map | Matiao Safety Insights</title>
+<title>Purok Response Map | Matiao Safety Insights</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
     body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1e1b3a; }
     header { background: #1e1b4b; color: #fff; padding: 1rem 1.5rem; }
     header a { color: #fbbf24; }
-    .info { padding: .8rem 1.5rem; color: #6b6f8a; font-size: .92rem; }
+    .info { padding: .8rem 1.5rem; color: #6b6f8a; font-size: .92rem; margin: 0; }
     #map { height: calc(100vh - 150px); }
 </style>
 </head>
 <body>
-<header><strong>Study area map</strong> · <a href="index.html">Back to results</a></header>
-<p class="info">The outlined area is the approximate boundary of Purok Matahimik-1, Barangay Matiao, Mati City. It is for orientation only and is not an official survey boundary.</p>
+<header><strong>Purok response map</strong> · <a href="index.html">Back to results</a></header>
+<p class="info">
+    Shading shows how many completed questionnaires came from each purok of Barangay Matiao.
+    Each shaded point marks a purok's approximate centre, not any household.
+    Puroks with fewer than 3 responses are not shown.
+</p>
 <div id="map"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 <script>
 const map = L.map('map').setView([6.9449, 126.22], 15);
 
@@ -27,14 +32,13 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
 
-fetch('data/study-area.json')
+fetch('data/purok-heat.json')
     .then(r => r.json())
-    .then(g => {
-        if (!g) return;
-        const area = L.polygon(g.coordinates[0].map(([lng, lat]) => [lat, lng]), {
-            color: '#4f46e5', weight: 2, fillOpacity: 0.12
-        }).addTo(map);
-        map.fitBounds(area.getBounds());
+    .then(cells => {
+        if (!cells.length) return;
+        const max = Math.max(...cells.map(c => c[2]));
+        L.heatLayer(cells, { radius: 60, blur: 45, max: max, maxZoom: 17 }).addTo(map);
+        map.fitBounds(cells.map(c => [c[0], c[1]]), { padding: [40, 40] });
     });
 </script>
 </body>

@@ -8,7 +8,16 @@ $pageTitle = 'Study Area Boundary';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify();
+    $action = $_POST['action'] ?? 'save';
 
+    // Remove the saved boundary completely
+    if ($action === 'clear') {
+        db()->query('UPDATE study_areas SET boundary_geojson = NULL WHERE area_id > 0');
+        flash_set('success', 'Saved boundary removed. The public map no longer shows an outline.');
+        redirect('/admin/map/boundary.php');
+    }
+
+    // Save a new boundary
     $geometry = json_decode($_POST['boundary'] ?? '', true);
     if (!is_valid_polygon_geometry($geometry)) {
         flash_set('danger', 'Draw the boundary as a closed polygon first.');
@@ -36,20 +45,29 @@ require __DIR__ . '/../../includes/admin_header.php';
 ?>
 <h1 class="h3 mb-1">Study Area Boundary</h1>
 <p class="text-muted">
-    Draw an approximate outline of Purok Matahimik-1 using the polygon tool (top-left of the map).
-    Click the last point again to finish. Then click <strong>Save boundary</strong>.
+    Draw an approximate outline using the polygon tool (top-left of the map). Click the last point again to finish, then click <strong>Save boundary</strong>.
+    To remove the saved outline, use <strong>Remove saved boundary</strong> below the map.
 </p>
 
 <div id="map" style="height: 560px;" class="rounded border mb-3"></div>
 
-<form method="post" id="boundaryForm">
+<form method="post" id="boundaryForm" class="d-inline">
     <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
+    <input type="hidden" name="action" value="save">
     <input type="hidden" name="boundary" id="boundaryInput">
     <button type="submit" class="btn btn-primary">Save boundary</button>
-    <span class="text-muted small ms-2">
-        <?= $current ? 'A boundary is currently saved.' : 'No boundary saved yet.' ?>
-    </span>
 </form>
+
+<form method="post" class="d-inline ms-2"
+      onsubmit="return confirm('Remove the saved boundary? The public map will no longer show an outline. This cannot be undone.');">
+    <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
+    <input type="hidden" name="action" value="clear">
+    <button type="submit" class="btn btn-outline-danger" <?= $current ? '' : 'disabled' ?>>Remove saved boundary</button>
+</form>
+
+<span class="text-muted small ms-2">
+    <?= $current ? 'A boundary is currently saved.' : 'No boundary saved.' ?>
+</span>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
@@ -80,7 +98,6 @@ map.addControl(new L.Control.Draw({
     }
 }));
 
-// Keep only one boundary on the map
 map.on(L.Draw.Event.CREATED, e => {
     drawn.clearLayers();
     drawn.addLayer(e.layer);
@@ -90,7 +107,7 @@ document.getElementById('boundaryForm').addEventListener('submit', e => {
     const features = drawn.toGeoJSON().features;
     if (!features.length) {
         e.preventDefault();
-        alert('Draw the boundary first.');
+        alert('Draw the boundary first, or use "Remove saved boundary" to clear it.');
         return;
     }
     document.getElementById('boundaryInput').value = JSON.stringify(features[0].geometry);

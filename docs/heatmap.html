@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Response Heatmap | Matiao Safety Insights</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1e1b3a; }
+    header { background: #1e1b4b; color: #fff; padding: 1rem 1.5rem; }
+    header a { color: #fbbf24; }
+    .info { padding: .8rem 1.5rem; color: #6b6f8a; font-size: .92rem; }
+    #map { height: calc(100vh - 150px); }
+</style>
+</head>
+<body>
+<header><strong>Response heatmap</strong> · <a href="index.html">Back to results</a></header>
+<p class="info">Shaded areas show where residents of Purok Matahimik-1 responded. Areas with fewer than 3 responses are hidden to protect privacy. This is for orientation only.</p>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script>
+const map = L.map('map').setView([6.9449, 126.22], 15);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+fetch('data/heat-cells.json')
+    .then(r => r.json())
+    .then(cells => {
+        if (!cells.length) return;
+        L.heatLayer(cells, { radius: 35, blur: 25, maxZoom: 17 }).addTo(map);
+        map.fitBounds(cells.map(c => [c[0], c[1]]), { padding: [30, 30] });
+    });
+</script>
+</body>
+</html>

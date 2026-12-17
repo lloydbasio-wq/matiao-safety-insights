@@ -15,12 +15,6 @@ if (!isset($_POST['age_eligible'], $_POST['consent_confirmed'])) {
     redirect('/admin/respondents/index.php');
 }
 
-$count = (int) db()->query('SELECT COUNT(*) FROM respondents')->fetchColumn();
-if ($count >= TARGET_RESPONDENTS) {
-    flash_set('danger', 'The target of ' . TARGET_RESPONDENTS . ' respondents has already been reached.');
-    redirect('/admin/respondents/index.php');
-}
-
 // Next code = highest existing number + 1, so codes never repeat
 $next = (int) db()->query(
     'SELECT COALESCE(MAX(CAST(SUBSTRI           NG(respondent_code, 2) AS UNSIGNED)), 0) + 1 FROM respondents'

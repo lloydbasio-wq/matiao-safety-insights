@@ -19,9 +19,8 @@ $totalQuestions = total_questions();
 require __DIR__ . '/../../includes/admin_header.php';
 ?>
 <h1 class="h3 mb-3">Respondents</h1>
-<p class="text-muted"><?= $total ?> of <?= TARGET_RESPONDENTS ?> respondents recorded.</p>
+<p class="text-muted"><?= $total ?> respondents recorded.</p>
 
-<?php if ($total < TARGET_RESPONDENTS): ?>
 <form method="post" action="<?= BASE_URL ?>/admin/respondents/add.php" class="card card-body mb-4">
     <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
     <div class="form-check mb-2">
@@ -34,7 +33,6 @@ require __DIR__ . '/../../includes/admin_header.php';
     </div>
     <button type="submit" class="btn btn-primary">Add next respondent</button>
 </form>
-<?php endif; ?>
 
 <div class="table-responsive">
 <table class="table table-bordered table-striped bg-white align-middle">
@@ -64,6 +62,12 @@ require __DIR__ . '/../../includes/admin_header.php';
                 href="<?= BASE_URL ?>/admin/questionnaire/encode.php?respondent_id=<?= (int) $row['respondent_id'] ?>">
                     <?= (int) $row['answered'] > 0 ? 'Edit answers' : 'Encode answers' ?>
                 </a>
+                <form method="post" action="<?= BASE_URL ?>/admin/respondents/delete.php" class="d-inline"
+            onsubmit="return confirm('Delete this respondent and all of its answers? This cannot be undone.');">
+            <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
+        <input type="hidden" name="respondent_id" value="<?= (int) $row['respondent_id'] ?>">
+    <button class="btn btn-sm btn-outline-danger ms-1">Delete</button>
+</form>
             </td>
         </tr>
     <?php endforeach; ?>

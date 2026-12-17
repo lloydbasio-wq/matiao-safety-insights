@@ -44,6 +44,16 @@
 
     <section id="results">
         <div class="card">
+    <h2 class="h5 mb-3">Puroks of Barangay Matiao</h2>
+    <p class="small text-muted">Number of complete questionnaires from each purok. Puroks with no responses yet show 0.</p>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead><tr><th>Purok</th><th>Family heads</th><th>Complete responses</th></tr></thead>
+            <tbody id="purok-rows"></tbody>
+        </table>
+    </div>
+</div>
+        <div class="card">
             <h2 class="h5 mb-3">Section results</h2>
             <canvas id="sectionChart" height="110"></canvas>
             <div class="table-responsive mt-3">
@@ -119,6 +129,14 @@ fetch('data/statistics.json')
                 scales: { x: { min: 1, max: 5 } }
             }
         });
+    });
+   fetch('data/puroks.json')
+    .then(r => r.json())
+    .then(rows => {
+        const shown = v => v === null ? 'Fewer than 3' : v;
+        document.getElementById('purok-rows').innerHTML = rows.map(p =>
+            `<tr><td>${esc(p.name)}</td><td>${Number(p.family_heads)}</td><td>${shown(p.responses)}</td></tr>`
+        ).join('');
     });
 </script>
 </body>
